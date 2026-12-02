@@ -24,7 +24,6 @@ class GlassSurface extends StatelessWidget {
     this.blur = 24,
     this.elevated = true,
     this.highlighted = false,
-    this.grouped = false,
   });
 
   final Widget child;
@@ -43,10 +42,6 @@ class GlassSurface extends StatelessWidget {
 
   /// Slightly brighter, used while hovered or pressed.
   final bool highlighted;
-
-  /// Shares one backdrop with the nearest [BackdropGroup] (faster in long
-  /// lists). Only for panes that never overlap each other.
-  final bool grouped;
 
   @override
   Widget build(BuildContext context) {
@@ -89,9 +84,10 @@ class GlassSurface extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: shape,
-        child: grouped
-            ? BackdropFilter.grouped(filter: filter, child: content)
-            : BackdropFilter(filter: filter, child: content),
+        // Deliberately not BackdropFilter.grouped: on Impeller, mixing grouped
+        // and normal backdrop filters stopped the list's top bar from
+        // blurring the rows under it.
+        child: BackdropFilter(filter: filter, child: content),
       ),
     );
   }

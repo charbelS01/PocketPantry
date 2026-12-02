@@ -40,53 +40,65 @@ class FreshnessRing extends StatelessWidget {
     final color = status.color(palette);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
+    // The ring is laid out at its own size, then scaled to whatever space it
+    // gets. During the Hero flight between list and detail that space is
+    // smaller than `size` (and not always square), so the ring shrinks as a
+    // whole instead of squashing or overflowing its text.
+    // The Material gives the text its theme style while the ring flies in
+    // the Overlay (outside any page); without it Flutter draws its yellow
+    // "missing Material" underline under the numbers.
     return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: _fraction),
-          duration: reduceMotion
-              ? Duration.zero
-              : const Duration(milliseconds: 700),
-          curve: Curves.easeOutCubic,
-          builder: (context, value, child) => CustomPaint(
-            painter: _RingPainter(
-              fraction: value,
-              color: color,
-              track: palette.hairline,
-              strokeWidth: size * 0.085,
-            ),
-            child: child,
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(size * 0.16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: FittedBox(
-                    child: Text(
-                      '${daysLeft.abs()}',
-                      style: TextStyle(
-                        fontSize: size * 0.34,
-                        fontWeight: FontWeight.w700,
-                        height: 1.0,
-                        color: palette.textPrimary,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+      child: Material(
+        type: MaterialType.transparency,
+        child: FittedBox(
+          child: SizedBox.square(
+            dimension: size,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: _fraction),
+              duration: reduceMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 700),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, child) => CustomPaint(
+                painter: _RingPainter(
+                  fraction: value,
+                  color: color,
+                  track: palette.hairline,
+                  strokeWidth: size * 0.085,
+                ),
+                child: child,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(size * 0.16),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: FittedBox(
+                        child: Text(
+                          '${daysLeft.abs()}',
+                          style: TextStyle(
+                            fontSize: size * 0.34,
+                            fontWeight: FontWeight.w700,
+                            height: 1.0,
+                            color: palette.textPrimary,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    Text(
+                      _caption,
+                      style: TextStyle(
+                        fontSize: size * 0.165,
+                        fontWeight: FontWeight.w600,
+                        height: 1.1,
+                        color: color,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  _caption,
-                  style: TextStyle(
-                    fontSize: size * 0.165,
-                    fontWeight: FontWeight.w600,
-                    height: 1.1,
-                    color: color,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

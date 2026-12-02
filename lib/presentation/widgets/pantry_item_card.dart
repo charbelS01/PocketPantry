@@ -40,7 +40,6 @@ class PantryItemCard extends StatelessWidget {
       pressedScale: 0.98,
       onPressed: onTap,
       builder: (context, highlighted) => GlassSurface(
-        grouped: true,
         highlighted: highlighted,
         padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
         child: Row(

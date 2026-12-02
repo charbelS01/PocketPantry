@@ -35,7 +35,7 @@ class StatusFilterBar extends StatelessWidget {
     ) {
       return GlassSegment<ExpiryStatus?>(
         value: status,
-        semanticLabel: '$label, $count items',
+        semanticLabel: '$label, $count ${count == 1 ? 'item' : 'items'}',
         builder: (context, isSelected) => ExcludeSemantics(
           child: Column(
             mainAxisSize: MainAxisSize.min,

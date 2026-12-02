@@ -78,7 +78,7 @@ Barcode: Form → `BarcodeLookupService` → returns a sealed `LookupResult` (`L
 Apple's Liquid Glass, rebuilt in pure Flutter (no Impeller-only shaders, so it also renders on Windows):
 
 - **Layers:** vivid slowly-drifting colour field (background) → translucent glass panes (content) → floating glass controls (actions). Glass is only used for surfaces that float above content, as Apple recommends.
-- **Glass recipe:** `BackdropFilter` (blur σ≈22 + saturation boost 1.6) → tint gradient (light from top-left) → **specular rim** (gradient-stroked border, bright top-left edge, faint bottom-right) → inner top sheen → soft drop shadow. `BackdropGroup` shares one backdrop for all list rows (performance).
+- **Glass recipe:** `BackdropFilter` (blur σ≈22 + saturation boost 1.6) → tint gradient (light from top-left) → **specular rim** (gradient-stroked border, bright top-left edge, faint bottom-right) → inner top sheen → soft drop shadow. Every pane reads its own backdrop: `BackdropGroup` was tried for the list rows, but on Impeller it stopped the top bar from blurring rows scrolled under it.
 - **Colour tokens** (ThemeExtension, light + dark): accent glacier blue; semantic status colours Expired red / Soon amber / OK green, always paired with an icon + word (never colour alone); text contrast ≥ 4.5:1 on glass in both modes.
 - **Type:** platform system font (SF Pro on Apple, Segoe UI on Windows, Roboto on Android); large-title header, tabular figures for numbers; 16 pt body minimum.
 - **Spacing:** 4/8 pt rhythm (4, 8, 12, 16, 20, 24, 32). Radii: 14 (fields), 22 (cards), 999 (pills).

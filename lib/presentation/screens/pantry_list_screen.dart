@@ -74,90 +74,80 @@ class _PantryListScreenState extends State<PantryListScreen> {
                   onPressed: _openAdd,
                 ),
           body: LiquidBackground(
-            child: Stack(
-              children: [
-                BackdropGroup(
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverPersistentHeader(
-                        pinned: true,
-                        delegate: _LargeTitleHeader(
-                          title: 'PocketPantry (${controller.count})',
-                          topInset: topInset(context),
-                          onInfo: _showRules,
-                        ),
-                      ),
-                      if (items.isEmpty)
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: EmptyPantry.pantry(onAdd: _openAdd),
-                          ),
-                        )
-                      else ...[
-                        SliverToBoxAdapter(
-                          child: ContentWidth(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                Space.md,
-                                Space.xxs,
-                                Space.md,
-                                Space.md,
-                              ),
-                              child: StatusFilterBar(
-                                counts: controller.statusCounts,
-                                total: controller.count,
-                                selected: _filter,
-                                onChanged: (value) =>
-                                    setState(() => _filter = value),
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (visible.isEmpty)
-                          SliverToBoxAdapter(
-                            child: EmptyPantry(
-                              icon: Icons.filter_list_rounded,
-                              title: 'No ${_filter!.label} items',
-                              message:
-                                  'Nothing in your pantry has this status.',
-                            ),
-                          )
-                        else
-                          SliverList.builder(
-                            itemCount: visible.length,
-                            itemBuilder: (context, index) {
-                              final item = visible[index];
-                              return ContentWidth(
-                                child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    Space.md,
-                                    0,
-                                    Space.md,
-                                    Space.sm,
-                                  ),
-                                  child: Entrance(
-                                    key: ValueKey(item.id),
-                                    index: index,
-                                    child: PantryItemCard(
-                                      item: item,
-                                      status: controller.statusOf(item),
-                                      daysLeft: controller.daysLeftOf(item),
-                                      onTap: () => _openDetail(item),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        // Room so the last row can scroll above the add button.
-                        SliverToBoxAdapter(
-                          child: SizedBox(height: 110 + bottomInset),
-                        ),
-                      ],
-                    ],
+            child: CustomScrollView(
+              slivers: [
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: _LargeTitleHeader(
+                    title: 'PocketPantry (${controller.count})',
+                    topInset: topInset(context),
+                    onInfo: _showRules,
                   ),
                 ),
+                if (items.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(child: EmptyPantry.pantry(onAdd: _openAdd)),
+                  )
+                else ...[
+                  SliverToBoxAdapter(
+                    child: ContentWidth(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          Space.md,
+                          Space.xxs,
+                          Space.md,
+                          Space.md,
+                        ),
+                        child: StatusFilterBar(
+                          counts: controller.statusCounts,
+                          total: controller.count,
+                          selected: _filter,
+                          onChanged: (value) => setState(() => _filter = value),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (visible.isEmpty)
+                    SliverToBoxAdapter(
+                      child: EmptyPantry(
+                        icon: Icons.filter_list_rounded,
+                        title: 'No ${_filter!.label} items',
+                        message: 'Nothing in your pantry has this status.',
+                      ),
+                    )
+                  else
+                    SliverList.builder(
+                      itemCount: visible.length,
+                      itemBuilder: (context, index) {
+                        final item = visible[index];
+                        return ContentWidth(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(
+                              Space.md,
+                              0,
+                              Space.md,
+                              Space.sm,
+                            ),
+                            child: Entrance(
+                              key: ValueKey(item.id),
+                              index: index,
+                              child: PantryItemCard(
+                                item: item,
+                                status: controller.statusOf(item),
+                                daysLeft: controller.daysLeftOf(item),
+                                onTap: () => _openDetail(item),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  // Room so the last row can scroll above the add button.
+                  SliverToBoxAdapter(
+                    child: SizedBox(height: 110 + bottomInset),
+                  ),
+                ],
               ],
             ),
           ),
