@@ -105,7 +105,7 @@ class GlassButton extends StatelessWidget {
               padding: EdgeInsets.symmetric(
                 horizontal: compact ? Space.md : Space.lg,
               ),
-              child: Center(widthFactor: 1, child: content),
+              child: Center(widthFactor: 1, heightFactor: 1, child: content),
             ),
           ),
         ),

@@ -615,6 +615,7 @@ class _QuickDates extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       child: Center(
                         widthFactor: 1,
+                        heightFactor: 1,
                         child: Text(
                           label,
                           style: TextStyle(
