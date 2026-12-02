@@ -77,11 +77,11 @@ flutter pub get
 
 | Platform | Command | Notes |
 |---|---|---|
-| Android phone / emulator | `flutter run -d android` | |
+| Android phone / emulator | `flutter run` | start an emulator (`flutter emulators --launch <name>`) or plug in a phone first; with several devices, pick one from `flutter devices` and run `flutter run -d <device id>` |
 | Android APK | `flutter build apk --release` | output: `build/app/outputs/flutter-apk/app-release.apk` |
 | Windows | `flutter run -d windows` | needs Visual Studio 2022 with the *Desktop development with C++* workload |
 | macOS | `flutter run -d macos` | needs Xcode + CocoaPods |
-| iOS simulator | `flutter run -d ios` | needs Xcode |
+| iOS simulator | `open -a Simulator`, then `flutter run` | needs Xcode |
 
 Test barcode: **3017624010701** (Nutella).
 
