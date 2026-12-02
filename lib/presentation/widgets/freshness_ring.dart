@@ -53,8 +53,14 @@ class FreshnessRing extends StatelessWidget {
         child: FittedBox(
           child: SizedBox.square(
             dimension: size,
+            // No `begin`: a new ring is drawn straight at its value, and the
+            // arc only animates when the days left change (e.g. after an
+            // edit). With `begin: 0` every new copy of the ring refilled from
+            // empty: on opening an item (the Hero makes new copies), on
+            // coming back (the row's ring is put back after the flight) and
+            // when a row scrolled back into view.
             child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: _fraction),
+              tween: Tween<double>(end: _fraction),
               duration: reduceMotion
                   ? Duration.zero
                   : const Duration(milliseconds: 700),
