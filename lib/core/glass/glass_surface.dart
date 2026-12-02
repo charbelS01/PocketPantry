@@ -79,9 +79,9 @@ class GlassSurface extends StatelessWidget {
             ? [
                 BoxShadow(
                   color: palette.shadow,
-                  blurRadius: 24,
-                  offset: const Offset(0, 10),
-                  // Outer only: the shadow must not darken the glass itself.
+                  blurRadius: 22,
+                  // Outer only, and centred: the shadow must not show
+                  // through (or as a ghost under) the translucent glass.
                   blurStyle: BlurStyle.outer,
                 ),
               ]

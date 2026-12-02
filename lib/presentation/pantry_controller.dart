@@ -17,9 +17,6 @@ class PantryController extends ChangeNotifier {
   final DateTime Function() _clock;
 
   List<PantryItem> _items = const [];
-  bool _isLoaded = false;
-
-  bool get isLoaded => _isLoaded;
 
   /// "Today" for the status rule. Injected so tests can freeze the date.
   DateTime get today => _clock();
@@ -52,7 +49,6 @@ class PantryController extends ChangeNotifier {
 
   Future<void> load() async {
     _items = await repository.loadItems();
-    _isLoaded = true;
     notifyListeners();
   }
 

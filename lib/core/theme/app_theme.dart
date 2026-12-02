@@ -88,8 +88,10 @@ abstract final class AppTheme {
         backgroundColor: brightness == Brightness.light
             ? const Color(0xFFF7F9FC)
             : const Color(0xFF141A28),
-        headerBackgroundColor: p.accent,
-        headerForegroundColor: p.onAccent,
+        // Light header instead of a solid colour block: calmer, more Apple.
+        headerBackgroundColor: Colors.transparent,
+        headerForegroundColor: p.textPrimary,
+        dividerColor: p.hairline,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Radii.sheet),
