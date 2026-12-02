@@ -113,7 +113,11 @@ Apple's Liquid Glass, rebuilt in pure Flutter (no Impeller-only shaders, so it a
 5. `feat: list, add/edit, detail screens with barcode lookup and persistence`
 6. `docs: README with rules, run instructions and screenshots`
 
-## 9. Remaining for the student (cannot be automated here)
+## 9. Status
+
+Done: all 7 required features, 45 passing tests, Android debug + release APK verified on an Android 16 emulator (real Open Food Facts lookup, persistence across restart, light + dark mode).
+
+## 10. Remaining for the student (cannot be automated here)
 
 - Install full Xcode to run on macOS/iOS (this Mac only has Command Line Tools).
 - Push to a public GitHub repo; keep committing over the 24 h window.
